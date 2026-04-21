@@ -140,6 +140,37 @@
       word-break: break-all;
     }
 
+    /* ── Display section ────────────────────────────────────────────────── */
+    .display-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      flex-shrink: 0;
+    }
+
+    .display-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .display-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn.display-active {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .btn.display-active:active { background: #3b7be0; }
+
     /* ── Empty state ─────────────────────────────────────────────────────── */
     #empty-admin {
       display: none;
@@ -160,6 +191,11 @@
   </header>
 
   <div class="layout">
+    <div class="display-section">
+      <div class="display-title">Display</div>
+      <div id="display-buttons" class="display-buttons"></div>
+    </div>
+
     <div id="projects-list">
       <div id="empty-admin" class="visible">No projects in projects.json yet.</div>
     </div>

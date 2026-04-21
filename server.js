@@ -5,6 +5,7 @@ const fs = require('fs');
 
 const pm = require('./lib/processManager');
 const git = require('./lib/gitOps');
+const display = require('./lib/displayManager');
 
 const app = express();
 const PORT = 3000;
@@ -75,7 +76,35 @@ app.get('/api/logs', (req, res) => {
   res.json(lines);
 });
 
+// ── Display switcher ─────────────────────────────────────────────────────────
+
+app.get('/api/display/state', (req, res) => {
+  res.json(display.loadState());
+});
+
+app.post('/api/display/switch', async (req, res) => {
+  const { projectId } = req.body;
+  const project = findProject(projectId);
+  if (!project) return res.status(404).json({ ok: false, error: 'Project not found' });
+
+  const log = (line) => pm.appendLog('display', line);
+  try {
+    const result = await display.switchDisplay(project, pm, log);
+    res.json(result);
+  } catch (err) {
+    log(`ERROR: ${err.message}`);
+    res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
 // ── Dynamic proxy for /app/:id ────────────────────────────────────────────────
+
+app.get('/app/:id', (req, res, next) => {
+  if (req.originalUrl === `/app/${req.params.id}`) {
+    return res.redirect(301, `/app/${req.params.id}/`);
+  }
+  next();
+});
 
 app.use('/app/:id', (req, res, next) => {
   const project = findProject(req.params.id);

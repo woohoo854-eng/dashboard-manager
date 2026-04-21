@@ -1,6 +1,7 @@
-const list     = document.getElementById('projects-list');
-const emptyEl  = document.getElementById('empty-admin');
-const logEl    = document.getElementById('log-output');
+const list           = document.getElementById('projects-list');
+const emptyEl        = document.getElementById('empty-admin');
+const logEl          = document.getElementById('log-output');
+const displayBtnsEl  = document.getElementById('display-buttons');
 
 let localLog = [];
 
@@ -38,6 +39,49 @@ async function action(id, endpoint, label, btn) {
   const data = await api('POST', `/api/projects/${id}/${endpoint}`);
   appendLog(`[${id}] ${data.message || JSON.stringify(data)}`);
   btn.disabled = false;
+  poll();
+}
+
+// ── Display switcher ─────────────────────────────────────────────────────
+
+let currentDisplayId = null;
+
+function renderDisplayButtons(projects, activeId) {
+  currentDisplayId = activeId;
+  if (projects.length === 0) {
+    displayBtnsEl.innerHTML = '';
+    return;
+  }
+  displayBtnsEl.innerHTML = projects.map(p => `
+    <button class="btn ${activeId === p.id ? 'display-active' : ''}"
+            id="display-btn-${p.id}"
+            onclick="doSwitch('${p.id}', this)">
+      ${escHtml(p.icon || '📦')} ${escHtml(p.name)}
+    </button>
+  `).join('');
+}
+
+async function doSwitch(id, btn) {
+  const allBtns = displayBtnsEl.querySelectorAll('.btn');
+  allBtns.forEach(b => b.disabled = true);
+  appendLog(`[display] → Switching ASUS to ${id}...`);
+  try {
+    const res = await fetch('/api/display/switch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ projectId: id }),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      appendLog(`[display] Done — active: ${data.activeProjectId}`);
+    } else {
+      appendLog(`[display] Error: ${data.error || JSON.stringify(data)}`);
+    }
+  } catch (err) {
+    appendLog(`[display] Error: ${err.message}`);
+  }
+  allBtns.forEach(b => b.disabled = false);
+  await fetchServerLogs();
   poll();
 }
 
@@ -119,13 +163,20 @@ let lastSig = null;
 
 async function poll() {
   try {
-    const res = await fetch('/api/projects');
-    if (!res.ok) return;
-    const projects = await res.json();
+    const [projRes, dispRes] = await Promise.all([
+      fetch('/api/projects'),
+      fetch('/api/display/state'),
+    ]);
+    if (!projRes.ok) return;
+    const projects = await projRes.json();
+    const dispState = dispRes.ok ? await dispRes.json() : { activeProjectId: null };
+    const activeId = dispState.activeProjectId;
+
     const sig = JSON.stringify(projects.map(p => ({ id: p.id, status: p.status })));
-    if (sig !== lastSig) {
+    if (sig !== lastSig || activeId !== currentDisplayId) {
       lastSig = sig;
       renderProjects(projects);
+      renderDisplayButtons(projects, activeId);
     }
   } catch (_) {}
 }

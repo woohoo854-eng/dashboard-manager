@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "flightboard",
+    "name": "FlightBoard",
+    "description": "Live aircraft radar Arvada CO",
+    "icon": "plane",
+    "color": "#ffb347",
+    "port": 3001,
+    "repoUrl": "https://github.com/woohoo854-eng/flightboard",
+    "localPath": "C:\\Users\\tod\\flightboard",
+    "startCommand": "node server.js"
+  },
+  {
+    "id": "echo-dashboard",
+    "name": "Dashboard",
+    "description": "Clock, weather, tickers, news",
+    "icon": "layout",
+    "color": "#D68B4E",
+    "port": 3002,
+    "localPath": "C:\\Users\\tod\\echo-dashboard",
+    "startCommand": "node server.js"
+  }
+]
