@@ -19,15 +19,5 @@
         "port":  3002,
         "localPath":  "C:\\Users\\tod\\Homelab\\projects\\echo-dashboard",
         "startCommand":  "node server.js"
-    },
-    {
-        "id":  "derby",
-        "name":  "Derby",
-        "description":  "Kentucky Derby handicapping (May 2 2026)",
-        "icon":  "trophy",
-        "color":  "#b1873a",
-        "port":  3013,
-        "localPath":  "C:\\Users\\tod\\Homelab\\projects\\derby",
-        "startCommand":  "node server.js"
     }
 ]
