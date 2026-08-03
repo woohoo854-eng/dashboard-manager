@@ -1,16 +1,5 @@
 [
     {
-        "id":  "flightboard",
-        "name":  "FlightBoard",
-        "description":  "Live aircraft radar Arvada CO",
-        "icon":  "plane",
-        "color":  "#ffb347",
-        "port":  3001,
-        "repoUrl":  "https://github.com/woohoo854-eng/flightboard",
-        "localPath":  "C:\\Users\\tod\\Homelab\\projects\\flightboard",
-        "startCommand":  "node server.js"
-    },
-    {
         "id":  "echo-dashboard",
         "name":  "Dashboard",
         "description":  "Clock, weather, tickers, news",
@@ -18,6 +7,17 @@
         "color":  "#D68B4E",
         "port":  3002,
         "localPath":  "C:\\Users\\tod\\Homelab\\projects\\echo-dashboard",
+        "startCommand":  "node server.js"
+    },
+    {
+        "id":  "weatherboard",
+        "name":  "WeatherBoard",
+        "description":  "Live neighborhood weather (Acurite Atlas + 433 MHz ISM)",
+        "icon":  "cloud",
+        "color":  "#5BA3D0",
+        "port":  3003,
+        "repoUrl":  "https://github.com/woohoo854-eng/weatherboard",
+        "localPath":  "C:\\Users\\tod\\Homelab\\projects\\weatherboard",
         "startCommand":  "node server.js"
     }
 ]
